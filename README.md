@@ -1,15 +1,19 @@
 # ダミー歯科クリニック（Week 3：PHP 共通化）
 
-Week 2 のシンプル版を、PHP の `include` でヘッダー・フッターを共通化した形に作り変えています。
+Week 2 のシンプル版を、PHP の `include` でヘッダー・フッターを共通化し、複数ページの形に作り変えました。
 
 ## ファイル構成
 
 ```
 .
-├── index.php            ← TOP ページ
+├── index.php            ← TOP（診療内容・よくある質問）
+├── about.php            ← クリニック概要
+├── contact.php          ← お問い合わせ（入力画面）
+├── confirm.php          ← 入力内容の確認画面
 ├── includes/
 │   ├── header.php       ← 共通ヘッダー（<!DOCTYPE html> 〜 <main>）
-│   └── footer.php       ← 共通フッター（</main> 〜 </html>）
+│   ├── footer.php       ← 共通フッター（</main> 〜 </html>）
+│   └── functions.php    ← 共通の関数（h()：htmlspecialchars を短く書くためのもの）
 ├── css/
 │   └── style.css
 ├── js/
@@ -45,3 +49,11 @@ php -S localhost:8000
 
 ヘッダーやフッターを直すときは、`includes/` の中のファイルを1か所直すだけで、全ページに反映されます。
 WordPress の `get_header()` / `get_footer()` と同じ考え方です。
+
+## お問い合わせフォームの流れ
+
+1. `contact.php` で入力する（JS で、空欄やメールの形をその場でチェック）
+2. 「確認画面へ」を押すと、`confirm.php` に POST で送られる
+3. `confirm.php` で `$_POST` を受け取る
+4. 表示するときは、必ず `h()`（htmlspecialchars）を通す（XSS 対策）
+5. 実際の送信は Week 8 で作る

@@ -13,7 +13,7 @@
   <!-- ===== ヘッダー（全ページ共通） ===== -->
   <header class="header">
     <div class="header__inner">
-      <a class="header__logo" href="#">ダミー歯科クリニック</a>
+      <a class="header__logo" href="index.php">ダミー歯科クリニック</a>
 
       <!-- ハンバーガーボタン（スマホだけ表示） -->
       <button class="header__menu-button" type="button" aria-label="メニュー">
@@ -25,10 +25,10 @@
       <!-- メニュー -->
       <nav class="header__nav">
         <ul class="header__list">
-          <li class="header__item"><a class="header__link" href="#services">診療内容</a></li>
-          <li class="header__item"><a class="header__link" href="#about">クリニック概要</a></li>
-          <li class="header__item"><a class="header__link" href="#faq">よくある質問</a></li>
-          <li class="header__item"><a class="header__link" href="#contact">お問い合わせ</a></li>
+          <li class="header__item"><a class="header__link" href="index.php#services">診療内容</a></li>
+          <li class="header__item"><a class="header__link" href="about.php">クリニック概要</a></li>
+          <li class="header__item"><a class="header__link" href="index.php#faq">よくある質問</a></li>
+          <li class="header__item"><a class="header__link" href="contact.php">お問い合わせ</a></li>
         </ul>
       </nav>
     </div>

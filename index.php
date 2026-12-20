@@ -5,7 +5,7 @@
     <section class="hero">
       <h1 class="hero__title">こわくない、<br>通いたくなる歯医者さん。</h1>
       <p class="hero__text">痛みの少ない治療と、ていねいな説明を大切にしています。</p>
-      <a class="hero__button" href="#contact">ご予約・お問い合わせ</a>
+      <a class="hero__button" href="contact.php">ご予約・お問い合わせ</a>
     </section>
 
     <!-- ===== 診療内容 ===== -->
@@ -30,33 +30,6 @@
       </div>
     </section>
 
-    <!-- ===== クリニック概要 ===== -->
-    <section class="about" id="about">
-      <h2 class="section-title">クリニック概要</h2>
-      <table class="about__table">
-        <tr>
-          <th class="about__label">医院名</th>
-          <td class="about__value">ダミー歯科クリニック</td>
-        </tr>
-        <tr>
-          <th class="about__label">所在地</th>
-          <td class="about__value">東京都ダミー区サンプル町1-2-3</td>
-        </tr>
-        <tr>
-          <th class="about__label">診療時間</th>
-          <td class="about__value">月〜金 9:30〜19:00／土 9:30〜17:00</td>
-        </tr>
-        <tr>
-          <th class="about__label">休診日</th>
-          <td class="about__value">日曜・祝日</td>
-        </tr>
-        <tr>
-          <th class="about__label">電話番号</th>
-          <td class="about__value">03-0000-0000</td>
-        </tr>
-      </table>
-    </section>
-
     <!-- ===== よくある質問 ===== -->
     <section class="faq" id="faq">
       <h2 class="section-title">よくある質問</h2>
@@ -74,33 +47,6 @@
           <p class="faq__answer">専用の駐車場はありません。近くのコインパーキングをご利用ください。</p>
         </div>
       </div>
-    </section>
-
-    <!-- ===== お問い合わせ ===== -->
-    <section class="contact" id="contact">
-      <h2 class="section-title">お問い合わせ</h2>
-      <p class="contact__text">お電話（03-0000-0000）またはフォームからお気軽にどうぞ。</p>
-
-      <!-- novalidate：ブラウザの自動チェックを止めて、自分の JS でチェックする -->
-      <form class="form" id="contact-form" novalidate>
-        <div class="form__item">
-          <label class="form__label" for="name">お名前</label>
-          <input class="form__input" type="text" id="name" name="name">
-          <p class="form__error" id="name-error"></p>
-        </div>
-        <div class="form__item">
-          <label class="form__label" for="email">メールアドレス</label>
-          <input class="form__input" type="email" id="email" name="email">
-          <p class="form__error" id="email-error"></p>
-        </div>
-        <div class="form__item">
-          <label class="form__label" for="message">お問い合わせ内容</label>
-          <textarea class="form__input" id="message" name="message" rows="5"></textarea>
-          <p class="form__error" id="message-error"></p>
-        </div>
-        <button class="form__button" type="submit">送信する</button>
-        <p class="form__result" id="form-result"></p>
-      </form>
     </section>
 
 <?php include 'includes/footer.php'; ?>
