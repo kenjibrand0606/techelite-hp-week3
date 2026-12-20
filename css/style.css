@@ -1,0 +1,420 @@
+/* ==============================
+   全体の設定
+   ============================== */
+* {
+  box-sizing: border-box; /* 幅に padding と border を含める */
+}
+
+html {
+  scroll-behavior: smooth; /* ページ内リンクで、なめらかにスクロールする */
+}
+
+body {
+  margin: 0;
+  padding-top: 64px; /* 固定ヘッダーの高さの分、本文を下げる */
+  font-family: "Hiragino Sans", "Meiryo", sans-serif;
+  line-height: 1.8;
+  color: #333333;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  padding: 60px 20px;
+  scroll-margin-top: 64px; /* 移動したとき、見出しがヘッダーに隠れないようにする */
+}
+
+/* 全セクション共通の見出し */
+.section-title {
+  margin-bottom: 32px;
+  font-size: 28px;
+  color: #1a75a0;
+  text-align: center;
+}
+
+/* ==============================
+   ヘッダー
+   ============================== */
+.header {
+  position: fixed; /* 画面の上に固定 */
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: 64px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between; /* ロゴは左、ボタン（ナビ）は右 */
+  align-items: center;
+  height: 100%;
+  padding: 0 20px;
+}
+
+.header__logo {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1a75a0;
+}
+
+/* ハンバーガーボタン */
+.header__menu-button {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.header__menu-line {
+  display: block;
+  height: 3px;
+  margin: 4px 0;
+  background-color: #1a75a0;
+}
+
+/* スマホのメニュー：最初は隠しておく */
+.header__nav {
+  display: none;
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* JS で is-open が付いたら表示する */
+.header__nav.is-open {
+  display: block;
+}
+
+.header__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__link {
+  display: block;
+  padding: 16px 20px;
+  border-top: 1px solid #eeeeee;
+}
+
+/* ==============================
+   ヒーロー
+   ============================== */
+.hero {
+  padding: 80px 20px;
+  background-color: #e8f6fc;
+  text-align: center;
+}
+
+.hero__title {
+  margin-bottom: 16px;
+  font-size: 24px;
+  line-height: 1.5;
+  color: #1a75a0;
+}
+
+.hero__text {
+  margin-bottom: 32px;
+}
+
+.hero__button {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 30px;
+  background-color: #1a75a0;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.hero__button:hover {
+  background-color: #135a7c;
+}
+
+/* ==============================
+   診療内容
+   ============================== */
+.services__list {
+  display: flex;
+  flex-direction: column; /* スマホは縦に並べる */
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card__title {
+  padding: 16px 16px 0;
+  font-size: 20px;
+  color: #1a75a0;
+}
+
+.card__text {
+  padding: 8px 16px 16px;
+}
+
+/* ==============================
+   クリニック概要
+   ============================== */
+.about {
+  background-color: #e8f6fc;
+}
+
+.about__table {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-collapse: collapse; /* セルの間のすき間をなくす */
+  background-color: #ffffff;
+}
+
+.about__label,
+.about__value {
+  padding: 12px 16px;
+  border-bottom: 1px solid #dddddd;
+  text-align: left;
+}
+
+.about__label {
+  width: 100px;
+  color: #1a75a0;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+/* ==============================
+   よくある質問
+   ============================== */
+.faq__list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq__item {
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+.faq__question {
+  display: flex;
+  justify-content: space-between; /* 質問文は左、＋は右 */
+  width: 100%;
+  padding: 16px;
+  border: none;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* 質問の右側の「＋」 */
+.faq__question::after {
+  content: "＋";
+  color: #1a75a0;
+}
+
+/* 開いているときは「−」にする */
+.faq__item.is-open .faq__question::after {
+  content: "−";
+}
+
+/* 回答：最初は隠しておく */
+.faq__answer {
+  display: none;
+  padding: 0 16px 16px;
+}
+
+/* JS で is-open が付いたら表示する */
+.faq__item.is-open .faq__answer {
+  display: block;
+}
+
+/* ==============================
+   お問い合わせ
+   ============================== */
+.contact__text {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form__item {
+  margin-bottom: 20px;
+}
+
+.form__label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.form__input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+/* JS で is-error が付いたら赤枠にする */
+.form__input.is-error {
+  border-color: #d32f2f;
+  background-color: #fff5f5;
+}
+
+.form__error {
+  color: #d32f2f;
+  font-size: 14px;
+}
+
+.form__button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 30px;
+  background-color: #1a75a0;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form__button:hover {
+  background-color: #135a7c;
+}
+
+.form__result {
+  margin-top: 16px;
+  color: #2e7d32;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ==============================
+   フッター
+   ============================== */
+.footer {
+  padding: 24px;
+  background-color: #1d2f3a;
+  color: #ffffff;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ==============================
+   トップへ戻るボタン
+   ============================== */
+.back-to-top {
+  display: none; /* 最初は隠しておく */
+  position: fixed; /* 画面の右下に固定 */
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color: #1a75a0;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* JS で is-visible が付いたら表示する */
+.back-to-top.is-visible {
+  display: block;
+}
+
+/* ==============================
+   タブレット・PC（画面幅 768px 以上）
+   ============================== */
+@media (min-width: 768px) {
+  /* ヘッダー：中身を中央に寄せる */
+  .header__inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* ハンバーガーボタンを隠す */
+  .header__menu-button {
+    display: none;
+  }
+
+  /* メニューを常に表示して、横に並べる */
+  .header__nav {
+    display: block;
+    position: static;
+    width: auto;
+    box-shadow: none;
+  }
+
+  .header__list {
+    display: flex;
+    gap: 24px;
+  }
+
+  .header__link {
+    padding: 0;
+    border-top: none;
+  }
+
+  .header__link:hover {
+    color: #1a75a0;
+  }
+
+  /* ヒーロー：大きくする */
+  .hero {
+    padding: 120px 20px;
+  }
+
+  .hero__title {
+    font-size: 40px;
+  }
+
+  /* 診療内容：カードを横に3つ並べる */
+  .services__list {
+    flex-direction: row;
+  }
+
+  .card {
+    flex: 1; /* 3枚を同じ幅にする */
+  }
+}
