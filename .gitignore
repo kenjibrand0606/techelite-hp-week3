@@ -1,0 +1,13 @@
+# Git で管理しない（GitHub に上げない）ファイルの一覧
+
+# パソコンが自動で作るファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# エディタ（Cursor / VS Code など）の設定
+.vscode/
+.idea/
+
+# パスワードなどの秘密の情報
+.env
