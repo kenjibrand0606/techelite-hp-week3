@@ -28,7 +28,7 @@
           <li class="header__item"><a class="header__link" href="#services">診療内容</a></li>
           <li class="header__item"><a class="header__link" href="#about">クリニック概要</a></li>
           <li class="header__item"><a class="header__link" href="#faq">よくある質問</a></li>
-          <li class="header__item"><a class="header__link" href="#contact">お問い合わせ</a></li>
+          <li class="header__item"><a class="header__link" href="#contact">ご予約・お問い合わせ</a></li>
         </ul>
       </nav>
     </div>
