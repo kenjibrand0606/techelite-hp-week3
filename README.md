@@ -1,35 +1,47 @@
-# ダミー歯科クリニック（Week 2：シンプル版）
+# ダミー歯科クリニック（Week 3：PHP 共通化）
 
-初心者でも読みやすいように、できるだけシンプルに書いた企業紹介ページです。
-HTML / CSS / JavaScript（Vanilla JS・ライブラリなし）の3つのファイルでできています。
+Week 2 のシンプル版を、PHP の `include` でヘッダー・フッターを共通化した形に作り変えています。
 
 ## ファイル構成
 
 ```
 .
-├── index.html
+├── index.php            ← TOP ページ
+├── includes/
+│   ├── header.php       ← 共通ヘッダー（<!DOCTYPE html> 〜 <main>）
+│   └── footer.php       ← 共通フッター（</main> 〜 </html>）
 ├── css/
 │   └── style.css
 ├── js/
 │   └── main.js
 ├── img/
 │   └── favicon.svg
+├── .gitignore
 └── README.md
 ```
 
-## 課題の必須の動きと、作り方
+## 動かし方
 
-| 動き | どこで作っているか | しくみ |
-|---|---|---|
-| スムーススクロール | CSS | `html { scroll-behavior: smooth; }` でなめらかに移動。`section { scroll-margin-top: 64px; }` で固定ヘッダーに隠れないようにしている |
-| ハンバーガーメニュー | JS ＋ CSS | ボタンを押すと JS がメニューに `is-open` を付け外しする。項目を押すと `is-open` を外して閉じる。768px 以上ではボタンを隠して横並びにする |
-| アコーディオン FAQ | JS ＋ CSS | 質問を押すと JS が `.faq__item` に `is-open` を付け外しする。CSS で回答の表示と「＋／−」を切り替える |
-| トップへ戻るボタン | JS ＋ CSS | 300px より下にスクロールすると JS が `is-visible` を付けて表示。押すと一番上へなめらかに戻る |
-| フォームの入力チェック | JS ＋ CSS | 送信時に、空・空白だけ・メールの形式（正規表現）をチェック。エラーの欄に `is-error` を付けて赤枠、下に赤字のメッセージ。全部 OK なら成功メッセージ |
+このフォルダでターミナルを開き、次のコマンドでサーバーを起動します。
 
-## ルール
+```
+php -S localhost:8000
+```
 
-- 見た目は CSS に書き、JS は `is-open` などのクラスを付け外しするだけ
-- クラス名は BEM（`ブロック__パーツ`）
-- 画面幅の切り替えは 768px の1か所だけ（スマホを先に書き、768px 以上で上書き）
-- フォームの実際の送信は Week 8 で作る
+ブラウザで `http://localhost:8000/index.php` を開きます（止めるときは `Ctrl + C`）。
+
+## 共通化のしくみ
+
+各ページは、次の順番で書きます。
+
+```php
+<?php $page_title = "ページのタイトル"; ?>   // ① タイトルを決める
+<?php include 'includes/header.php'; ?>    // ② 共通ヘッダーを読み込む
+
+ページだけの中身
+
+<?php include 'includes/footer.php'; ?>    // ③ 共通フッターを読み込む
+```
+
+ヘッダーやフッターを直すときは、`includes/` の中のファイルを1か所直すだけで、全ページに反映されます。
+WordPress の `get_header()` / `get_footer()` と同じ考え方です。
