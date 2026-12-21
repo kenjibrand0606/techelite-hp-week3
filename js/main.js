@@ -50,12 +50,9 @@ backToTop.addEventListener("click", () => {
 
 // ==============================
 // 4. お問い合わせフォームの入力チェック
+//    （フォームがあるページ＝お問い合わせページでだけ動かす）
 // ==============================
 const form = document.querySelector("#contact-form");
-const nameInput = document.querySelector("#name");
-const emailInput = document.querySelector("#email");
-const messageInput = document.querySelector("#message");
-const result = document.querySelector("#form-result");
 
 // エラーを表示する（赤枠＋下に赤字）
 function showError(input, text) {
@@ -69,44 +66,50 @@ function clearError(input) {
   document.getElementById(input.id + "-error").textContent = "";
 }
 
-// 送信ボタンを押したとき
-form.addEventListener("submit", (event) => {
-  event.preventDefault(); // ページの再読み込みを止める
+// フォームが見つかったときだけ（form が null でないときだけ）、中の処理を動かす
+// これがないと、フォームのないページで「null」のエラーが出てしまう
+if (form) {
+  const nameInput = document.querySelector("#name");
+  const emailInput = document.querySelector("#email");
+  const messageInput = document.querySelector("#message");
 
-  let isOk = true; // 全部 OK かどうかの目印
-  result.textContent = "";
+  // 送信ボタンを押したとき
+  form.addEventListener("submit", (event) => {
+    let isOk = true; // 全部 OK かどうかの目印
 
-  // お名前：空、または空白だけなら NG（trim で前後の空白を取る）
-  if (nameInput.value.trim() === "") {
-    showError(nameInput, "お名前を入力してください");
-    isOk = false;
-  } else {
-    clearError(nameInput);
-  }
+    // お名前：空、または空白だけなら NG（trim で前後の空白を取る）
+    if (nameInput.value.trim() === "") {
+      showError(nameInput, "お名前を入力してください");
+      isOk = false;
+    } else {
+      clearError(nameInput);
+    }
 
-  // メールアドレス：空なら NG、形式が違っても NG
-  const email = emailInput.value.trim();
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // 「文字@文字.文字」の形
-  if (email === "") {
-    showError(emailInput, "メールアドレスを入力してください");
-    isOk = false;
-  } else if (!emailPattern.test(email)) {
-    showError(emailInput, "メールアドレスの形式が正しくありません");
-    isOk = false;
-  } else {
-    clearError(emailInput);
-  }
+    // メールアドレス：空なら NG、形式が違っても NG
+    const email = emailInput.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // 「文字@文字.文字」の形
+    if (email === "") {
+      showError(emailInput, "メールアドレスを入力してください");
+      isOk = false;
+    } else if (!emailPattern.test(email)) {
+      showError(emailInput, "メールアドレスの形式が正しくありません");
+      isOk = false;
+    } else {
+      clearError(emailInput);
+    }
 
-  // お問い合わせ内容：空、または空白だけなら NG
-  if (messageInput.value.trim() === "") {
-    showError(messageInput, "お問い合わせ内容を入力してください");
-    isOk = false;
-  } else {
-    clearError(messageInput);
-  }
+    // お問い合わせ内容：空、または空白だけなら NG
+    if (messageInput.value.trim() === "") {
+      showError(messageInput, "お問い合わせ内容を入力してください");
+      isOk = false;
+    } else {
+      clearError(messageInput);
+    }
 
-  // 全部 OK なら、メッセージを表示する
-  if (isOk) {
-    result.textContent = "送信内容に問題ありません（実際の送信は Week 8 で作ります）";
-  }
-});
+    // 1つでも NG があったら、送信を止める
+    // 全部 OK なら何もしない → そのまま confirm.php へ送られる
+    if (!isOk) {
+      event.preventDefault();
+    }
+  });
+}
